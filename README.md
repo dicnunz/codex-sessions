@@ -1,10 +1,17 @@
 # Codex Sessions
 
-[![ci](https://github.com/dicnunz/codex-sessions/actions/workflows/ci.yml/badge.svg)](https://github.com/dicnunz/codex-sessions/actions/workflows/ci.yml)
+An April 2026 experiment in coordinating separate Codex sessions on one Mac. Each session could claim a shared resource, leave a handoff, and see which other sessions were busy. A companion process relayed requests over Telegram.
 
-Coordinate local Codex sessions with project discovery, cooperative filesystem locks, and an optional Telegram remote.
+**Historical project.** The installer and relay target the Codex setup used at the time. Compatibility with current Codex releases is unverified. The [example dashboard](https://dicnunz.github.io/demos/mission-control/) uses synthetic data. You can explore it without installing anything or connecting an account.
 
-[Example dashboard](https://dicnunz.github.io/demos/mission-control/) (synthetic data) · [44-second demo](assets/codex-mission-control-demo.mp4)
+[Watch the original demo](assets/codex-mission-control-demo.mp4) · [Read the locking code](mission_control.py) · [Inspect the tests](scripts/)
+
+## Try the coordination example
+
+From a checkout on macOS with Python 3, run `./scripts/demo.sh`. It creates a temporary workspace, has two sessions try to claim the same resource, and checks that the second claim fails. No Telegram token is needed.
+
+<details>
+<summary>Original installation and usage notes</summary>
 
 ## Install
 
@@ -24,7 +31,7 @@ cmc lanes
 cmc dashboard
 ```
 
-To try the coordination loop without installing or configuring Telegram, run `./scripts/demo.sh` from the checkout. See [INSTALL.md](INSTALL.md) for setup, runtime paths, and Relay removal.
+See [INSTALL.md](INSTALL.md) for setup, runtime paths, and Relay removal.
 
 ## Use
 
@@ -76,6 +83,8 @@ Send `/mission status`, `/mission lanes`, or `/mission projects` to inspect the 
 
 Relay requires the Mac to run. It preserves login, MFA, usage-limit, and confirmation requirements.
 
+</details>
+
 ## Development
 
 ```sh
@@ -83,7 +92,5 @@ Relay requires the Mac to run. It preserves login, MFA, usage-limit, and confirm
 ```
 
 QA runs syntax checks, unit tests, coordination tests, the demo, and a fresh-clone check. The core CLI, dashboard, and lane tests support Linux; the installer, LaunchAgent, menu bar, and `scripts/doctor.sh` require macOS. QA reports platform skips on Linux.
-
-Update with `./scripts/update.sh`. For installation failures, see the [feedback guide](docs/INSTALL_FEEDBACK.md).
 
 Unofficial project, unaffiliated with OpenAI or Telegram.
